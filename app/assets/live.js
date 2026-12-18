@@ -34,7 +34,7 @@
     var data={};for(var key in frame.data)if(Object.prototype.hasOwnProperty.call(frame.data,key))data[key]=frame.data[key];
     function expired(i){return (mask&(1<<i))!==0;}
     if(expired(0))data.speed=null;if(expired(1))data.rpm=null;if(expired(2))data.outside=null;
-    if(expired(3))data.gear=!expired(4)&&!expired(5)&&/^D[1-6]$/.test(data.gear)?'D':null;if(expired(4))data.gearMode='기어 확인 중';if(expired(5))data.streamLive=false;
+    if(expired(3))data.gear=!expired(4)&&!expired(5)&&/^D[1-8]$/.test(data.gear)?'D':null;if(expired(4))data.gearMode='기어 확인 중';if(expired(5))data.streamLive=false;
     if(expired(6))data.transmission=null;if(expired(7))data.coolant=null;if(expired(8))data.engineOil=null;if(expired(9))data.voltage=null;
     if(expired(10)){data.pressureFL=data.pressureFR=data.pressureRL=data.pressureRR=null;data.tireUnitRaw=-1;}
     if(expired(11))data.pedal=null;if(expired(12))data.steering=null;
@@ -121,7 +121,7 @@
   }
   // Uncalibrated screen-space schematic, not a vehicle trajectory or clearance aid.
   function paintSteeringGuide(data,validSteering){
-    var visible=validSteering&&data.streamLive===true&&finite(data.steeringAgeMs,0,1499)&&typeof data.gear==='string'&&/^(P|N|D[1-6]?|[1-6])$/.test(data.gear);
+    var visible=validSteering&&data.streamLive===true&&finite(data.steeringAgeMs,0,1499)&&typeof data.gear==='string'&&/^(P|N|D[1-8]?|[1-8])$/.test(data.gear);
     attr('useSteeringGuide','visibility',visible?'visible':'hidden');
     if(!visible){guideAngle=null;for(var i=0;i<4;i++)attr(guidePaths[i],'d','');return;}
     if(guideAngle===data.steering)return;guideAngle=data.steering;
@@ -159,7 +159,7 @@
       if(refresh)last=now();text('speed',number(data.speed,0,300));text('rpm',number(data.rpm,0,8000));
       var validTemp=finite(data.outside,-40,60)&&data.outside>-40;text('outside',validTemp?(data.outside%1===0?data.outside.toFixed(0):data.outside.toFixed(1)):'—');
       text('transmission',thermal(data.transmission,-39,214));text('coolant',thermal(data.coolant,-47.25,142.5));text('engineOil',thermal(data.engineOil,-39.25,150.5));
-      var validGear=typeof data.gear==='string'&&/^(P|R|N|D[1-6]?|[1-6])$/.test(data.gear);var shownGear=validGear?data.gear:'—';if(validGear&&/^D[1-6]?$/.test(data.gear)&&displayMode==='SPORT')shownGear='S'+data.gear.substring(1);text('gear',shownGear);text('gearMode',typeof data.gearMode==='string'?data.gearMode:'기어 확인 중');
+      var validGear=typeof data.gear==='string'&&/^(P|R|N|D[1-8]?|[1-8])$/.test(data.gear);var shownGear=validGear?data.gear:'—';if(validGear&&/^D[1-8]?$/.test(data.gear)&&displayMode==='SPORT')shownGear='S'+data.gear.substring(1);text('gear',shownGear);text('gearMode',typeof data.gearMode==='string'?data.gearMode:'기어 확인 중');
       text('voltage',finite(data.voltage,6,22.383)?data.voltage.toFixed(2):'—');
       for(var w=0;w<4;w++)text(wheelKeys[w],data.tireUnitRaw===0?number(data[wheelKeys[w]],1,254):'—');
       renderDriving(data);renderChassis(data);rpmReading=finite(data.rpm,0,8000)?data.rpm:null;rpmOffset(691.151*(1-Math.min(rpmReading===null?0:rpmReading,RPM_LIMIT)/RPM_LIMIT));paintShift();return true;

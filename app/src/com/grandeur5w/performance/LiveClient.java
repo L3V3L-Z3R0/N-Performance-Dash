@@ -67,10 +67,10 @@ final class LiveClient implements Runnable,BinderAccess.Sink {
     public void run(){
         VerifiedGearConsumer gear=null;
         try{
-            log=new LiveLog(context);Profile profile=new Profile();JSONObject framework=profile.verifyFramework();JSONObject start=obj();put(start,"version","1.0.36");put(start,"uid",android.os.Process.myUid());put(start,"package",context.getPackageName());put(start,"build_matches",profile.matches);put(start,"framework",framework);record("start",start);
+            log=new LiveLog(context);Profile profile=new Profile();JSONObject framework=profile.verifyFramework();JSONObject start=obj();put(start,"version","1.0.36-yg.1");put(start,"uid",android.os.Process.myUid());put(start,"package",context.getPackageName());put(start,"build_matches",profile.matches);put(start,"framework",framework);record("start",start);
             if(!profile.matches||!framework.optBoolean("ok")){model.phase("현재 차량 소프트웨어 확인 필요");return;}
             if(!active.get())return;
-            Map<String,Object> config=OemFeatureReadPlan.read(true);boolean gearAllowed=CanProfile.matches(context,config);JSONObject observed=new JSONObject(config);put(observed,"verified_gear_profile",gearAllowed);record("configuration",observed);
+            Map<String,Object> config=OemFeatureReadPlan.read(true,profile.ygpe());boolean canMatched=CanProfile.matches(context,config);boolean gearAllowed=canMatched||profile.ygpe();JSONObject observed=new JSONObject(config);put(observed,"verified_gear_profile",canMatched);put(observed,"ygpe_unverified_can_profile_allowed",gearAllowed&&!canMatched);record("configuration",observed);
             bcm=lookup(ReadContract.BCM_SERVICE,ReadContract.BCM_DESCRIPTOR);hscan=lookup(ReadContract.HSCAN_SERVICE,ReadContract.HSCAN_DESCRIPTOR);datc=lookup(ReadContract.DATC_SERVICE,ReadContract.DATC_DESCRIPTOR);
             usm=lookup(ReadContract.USM_SERVICE,ReadContract.USM_DESCRIPTOR);
             registerTemperature();if(!active.get())return;

@@ -96,8 +96,8 @@ public final class LiveModel {
         boolean wire=!stopped&&stream&&fresh(streamAt,now);String g=null,mode="기어 확인 중";
         if(wire&&fresh(selectorAt,now))switch(selector){
             case 0:g="P";mode="주차";break;case 7:g="R";mode="후진";break;case 6:g="N";mode="중립";break;
-            case 5:g=current>=1&&current<=6&&fresh(currentAt,now)?"D"+current:"D";mode="자동";break;
-            case 12:mode="수동";if(current>=1&&current<=6&&fresh(currentAt,now)&&currentAt>=manualSince)g=Integer.toString(current);break;
+            case 5:g=current>=1&&current<=8&&fresh(currentAt,now)?"D"+current:"D";mode="자동";break;
+            case 12:mode="수동";if(current>=1&&current<=8&&fresh(currentAt,now)&&currentAt>=manualSince)g=Integer.toString(current);break;
             default:break;
         }
         Double[] values=new Double[3];long[] ages=new long[3];
