@@ -171,7 +171,7 @@
   el('backButton').addEventListener('keydown',function(e){if(e.keyCode===13||e.keyCode===32){e.preventDefault();goBack();}},false);
   el('menuButton').addEventListener('click',openMenu,false);
   el('menuButton').addEventListener('keydown',function(e){if(e.keyCode===13||e.keyCode===32){e.preventDefault();openMenu();}},false);
-  root.GrandeurLive={
+  root.K7PELive={
     // Keep the existing native SPORT entry point; this app now has exactly one page.
     showUsePage:function(){return true;},
     refreshTheme:function(){shiftPaintStage=-1;paintShift();},

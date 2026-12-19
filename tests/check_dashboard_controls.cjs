@@ -41,7 +41,7 @@ function click(id) {
 assert.equal(click("menuButton"), "nperf://settings");
 assert.equal(window.NSound, undefined);
 
-const live = window.GrandeurLive;
+const live = window.K7PELive;
 const intake = () => nodes.get("useIntake").textContent;
 assert.equal(intake(), "—");
 

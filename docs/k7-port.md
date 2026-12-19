@@ -16,13 +16,26 @@
 | 저장소 소개 | `README.md` | 맨 위 소개, `## 설치`의 사양 표, `## English` 아래 같은 부분 | 자유롭게 바꿔도 됨 |
 | 빌드 설명 | `docs/build.md` | 5번째 줄, 33번째 줄의 차량 설명 | 자유롭게 바꿔도 됨 |
 
+## 이름 정리 (1.0.36-yg.3부터)
+
+| 항목 | 원작 | 이 포팅판 |
+|---|---|---|
+| 안드로이드 패키지 | `com.grandeur5w.performance` | `com.k7pe.performance` |
+| 자바 폴더 | `app/src/com/grandeur5w/` | `app/src/com/k7pe/` |
+| 화면 스크립트 연결 이름 | `window.GrandeurLive` | `window.K7PELive` |
+| NEMESIS 패키지 ID | `n.performance.dash` | `k7pe.performance.dash` |
+
+패키지 이름이 달라서 원작 앱이나 이전 테스트판(yg.1, yg.2)과는 **별개의 앱**으로 설치됩니다.
+둘 다 깔려 있으면 같은 차량 데이터를 동시에 읽으므로, 새 판을 설치하기 전에 NEMESIS에서 이전 패키지를 Uninstall하세요.
+테마, 브레이크 기준값 같은 설정은 새 앱에서 다시 정해야 합니다.
+
 ## 바꾸지 말아야 할 것
 
 | 항목 | 위치 | 이유 |
 |---|---|---|
-| 안드로이드 패키지 이름 `com.grandeur5w.performance` | `app/AndroidManifest.xml`, `.data` 파일의 `package=`, `component=`, 자바 폴더 이름 | 바꾸면 다른 앱으로 인식돼서 기존 앱 위에 업데이트가 안 되고, 자바 파일 30여 개의 폴더와 선언을 같이 옮겨야 함 |
-| NEMESIS 패키지 ID `id=n.performance.dash` | `.data` 파일 | 바꾸면 NEMESIS가 새 패키지로 보고 기존 것과 둘 다 남을 수 있음. 바꾸려면 기존 패키지를 먼저 Uninstall |
-| 코드 안의 `GrandeurLive` 같은 이름 | `app/assets/live.js` 등 | 화면에는 안 보이는 내부 이름이라 바꿔도 얻는 게 없음 |
+| `com.grandeur5w.activesound` | `app/AndroidManifest.xml`, `ActiveSoundLink.java` | 원작자의 N 액티브 사운드 앱 이름. 이 포팅판에서는 쓰지 않지만 다른 앱을 가리키는 이름이라 그대로 둠 |
+| `com.grandeur5w.modecontrol` | `ModeScreenService.java` | 원작자의 모드 버튼 연동 앱 이름. 원작자 서명으로만 연결되므로 테스트 키 빌드에서는 원래부터 동작하지 않음 |
+| `IGPE21`, `YGPE` 같은 프로필 이름 | `Profile.java` 등 | 헤드유닛 펌웨어를 구분하는 값이라 바꾸면 차량 확인이 깨짐 |
 
 ## NEMESIS 패키지 다시 만들기
 
