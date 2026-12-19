@@ -47,3 +47,20 @@ python3 packaging/make_nemesis.py build/N-Performance-Dash-yg-ko.apk ko build/N-
 
 `.data` 파일만 고쳤으면 APK는 다시 빌드할 필요가 없습니다. 같은 APK로 패키지만 다시 만들면 됩니다.
 그래도 `package-version=`은 올려야 NEMESIS가 새 버전으로 인식합니다. 만든 zip은 압축을 풀어서 USB 루트에 넣어야 합니다.
+
+## 서명 (1.0.36-yg.4부터)
+
+배포판은 테스트 키가 아닌 이 포팅판 전용 릴리스 키로 서명합니다.
+
+| 항목 | 값 |
+|---|---|
+| 인증서 | `CN=K7PE N Performance Dash, O=K7PE` (RSA 4096, 2076년까지 유효) |
+| 인증서 SHA-256 | `a7b991941015843d6605ef26b72aaba746c892a8d5b8ad12a7bf6cedce822c9e` |
+
+- 키 파일(`k7pe-release.jks`)과 비밀번호는 저장소에 올리지 않습니다. `.gitignore`가 `*.jks`와 `/build/`를 막고 있습니다.
+- 앞으로 나오는 모든 업데이트는 **같은 키로** 서명해야 기존 설치 위에 덮어쓰기가 됩니다. 키를 잃어버리면 사용자가 앱을 지우고 다시 설치해야 합니다.
+- 서명 명령 (`zipalign` 후):
+
+```bash
+apksigner sign --ks k7pe-release.jks --ks-key-alias k7pe-release --min-sdk-version 19 --out signed.apk aligned.apk
+```
