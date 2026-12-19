@@ -67,7 +67,7 @@ final class LiveClient implements Runnable,BinderAccess.Sink {
     public void run(){
         VerifiedGearConsumer gear=null;
         try{
-            log=new LiveLog(context);Profile profile=new Profile();JSONObject framework=profile.verifyFramework();JSONObject start=obj();put(start,"version","1.0.36-yg.3");put(start,"uid",android.os.Process.myUid());put(start,"package",context.getPackageName());put(start,"build_matches",profile.matches);put(start,"framework",framework);record("start",start);
+            log=new LiveLog(context);Profile profile=new Profile();JSONObject framework=profile.verifyFramework();JSONObject start=obj();put(start,"version","1.0.36-yg.4");put(start,"uid",android.os.Process.myUid());put(start,"package",context.getPackageName());put(start,"build_matches",profile.matches);put(start,"framework",framework);record("start",start);
             if(!profile.matches||!framework.optBoolean("ok")){model.phase("현재 차량 소프트웨어 확인 필요");return;}
             if(!active.get())return;
             Map<String,Object> config=OemFeatureReadPlan.read(true,profile.ygpe());boolean canMatched=CanProfile.matches(context,config);boolean gearAllowed=canMatched||profile.ygpe();JSONObject observed=new JSONObject(config);put(observed,"verified_gear_profile",canMatched);put(observed,"ygpe_unverified_can_profile_allowed",gearAllowed&&!canMatched);record("configuration",observed);
@@ -148,7 +148,7 @@ final class LiveClient implements Runnable,BinderAccess.Sink {
     static JSONObject display(LiveModel.Snapshot s,Double reference){JSONObject j=obj();put(j,"source","v039");put(j,"speed",s.speed);put(j,"rpm",s.rpm);put(j,"outside",s.outside);put(j,"transmission",s.transmission);put(j,"coolant",s.coolant);put(j,"engineOil",s.engineOil);
         String[] labels={"transmission","coolant","engineOil"};
         for(int i=0;i<3;i++){put(j,labels[i]+"Raw",s.thermalRaw[i]<0?JSONObject.NULL:s.thermalRaw[i]);put(j,labels[i]+"AgeMs",s.thermalAgeMs[i]<0?JSONObject.NULL:s.thermalAgeMs[i]);}
-        put(j,"voltage",s.voltage);put(j,"voltageRaw",s.voltageRaw);put(j,"voltageAgeMs",s.voltageAgeMs);put(j,"voltageState",s.voltageState);put(j,"voltageInvalid",s.voltageInvalid);put(j,"voltageError",s.voltageError);
+        put(j,"voltage",s.voltage);put(j,"batteryCurrent",s.batteryCurrent==null?JSONObject.NULL:s.batteryCurrent);put(j,"voltageRaw",s.voltageRaw);put(j,"voltageAgeMs",s.voltageAgeMs);put(j,"voltageState",s.voltageState);put(j,"voltageInvalid",s.voltageInvalid);put(j,"voltageError",s.voltageError);
         String[] wheels={"pressureFL","pressureFR","pressureRL","pressureRR"};for(int i=0;i<4;i++){put(j,wheels[i],s.pressures[i]);put(j,wheels[i]+"Raw",s.pressureRaw[i]);}
         put(j,"pressureAgeMs",s.pressureAgeMs);put(j,"tireUnitRaw",s.tireUnit);put(j,"pressureStatusRaw",s.pressureStatus);put(j,"pressureOrder","FL_FR_RL_RR_user_confirmed_20261031");put(j,"intake",s.intake==null?JSONObject.NULL:s.intake);put(j,"intakeRaw",s.intakeRaw);put(j,"intakeRaw",s.intakeRaw);put(j,"intakeAgeMs",s.intakeAgeMs);put(j,"auxiliaryStatus",s.auxiliaryStatus);
         put(j,"pedal",s.pedal);put(j,"steering",s.steering);put(j,"pedalRaw",s.pedalRaw);put(j,"steeringRaw",s.steeringRaw);put(j,"steeringSignedRaw",s.steeringSignedRaw);put(j,"steeringStatusRaw",s.steeringStatusRaw);put(j,"pedalAgeMs",s.pedalAgeMs);put(j,"steeringAgeMs",s.steeringAgeMs);put(j,"drivingStatus",s.drivingStatus);

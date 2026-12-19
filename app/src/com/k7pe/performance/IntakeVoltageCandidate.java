@@ -6,6 +6,8 @@ public final class IntakeVoltageCandidate {
     public final String field,unit,formula,mappingStatus;
     public final int functionCode,rawValue,rawOffset,stateBit,invalidBit,errorBit,socRaw;
     public final Double candidate;
+    /** BAT11 battery sensor current, bits 0-15 x0.01 - 327.68 A (positive = charging). Null for the intake record. */
+    public final Double currentA;public final int currentRaw;
     public final boolean boundaryValue,physicalMappingVerified=false;
     public final String validity="unknown";
     private IntakeVoltageCandidate(int fn,byte[] payload) {
@@ -19,7 +21,11 @@ public final class IntakeVoltageCandidate {
             stateBit=(payload[5]>>>7)&1;invalidBit=(payload[6]>>>7)&1;errorBit=(payload[7]>>>7)&1;socRaw=payload[2]&255;
             // Selection has no explicit raw sentinel rejection; boundaries remain hypotheses.
             boundaryValue=rawValue==0||rawValue==0x3fff;
+            // YG drive log: 18 A right after start tapering to 7 A while SOC rose 86->89 %.
+            currentRaw=((payload[1]&255)<<8)|(payload[0]&255);
+            currentA=currentRaw==0||currentRaw==0xffff?null:Double.valueOf(Math.round((currentRaw*0.01d-327.68d)*100d)/100d);
         }else{
+            currentRaw=-1;currentA=null;
             field="intake";rawOffset=2;rawValue=payload[2]&255;
             boundaryValue=rawValue==0||rawValue==255;
             // YG drive log: raw 104..110 idling, 96 at 90 km/h. The 0.75/-48 scale
